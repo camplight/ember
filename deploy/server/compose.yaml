@@ -1,0 +1,20 @@
+# A server of its own: the game, and Caddy in front of it for the name and HTTPS.
+#   SITE=xmas2026.camplight.net docker compose -f deploy/server/compose.yaml up -d --build
+name: ember
+services:
+  game:
+    build: ../..
+    image: ember
+    restart: always
+    environment: { EMBER_BASE: "${EMBER_BASE-/ember}", EMBER_TRUST_PROXY: "1" }
+    volumes: ["fire:/data"]      # the shared fire and its history; survives updates
+  web:
+    image: caddy:2-alpine
+    restart: always
+    depends_on: [game]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment: { SITE: "${SITE:-localhost}", EMBER_BASE: "${EMBER_BASE-/ember}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificates:/data"]
+volumes:
+  fire:
+  certificates:

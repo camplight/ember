@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember · Camplight</title>
+<meta name="claude:search" content="Ember is a cinematic cooperative campfire survival game that runs in the browser. You play as a flame inside a shared fire: burn logs, time a white-gold pulse, push stray coals and pinecones, and keep the fire alive as long as you can. Dark, realistic 3D look with ten scenes, from pine forest to festival camp, and a night that turns into sunrise if the fire lasts. Solo practice or shared play on phone, tablet or computer.">
+<meta name="description" content="Play as a flame. Burn the falling logs, bring back pinecones and keep one shared fire alive together.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070605">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 2c1 7-6 8-5 15-3-1-3-5-3-5-6 9 0 18 7 18 12 0 12-14 1-28Z' fill='%23ff9a3c'/%3E%3Cpath d='M16.500 16c-1 5-4 5-4 8.500a4.200 4.200 0 0 0 8.400 0c0-3.500-2.700-5.500-4.400-8.500Z' fill='%23fff0c4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/YoungSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/ember.css">
+</head>
+<body data-phase="boot">
+<main id="app">
+  <canvas id="scene" tabindex="0" aria-label="Campfire. Move with the left thumbstick, W A S D or the arrow keys. Hold Fan or Space to heat wood. Release as your flame turns white-gold to push nearby objects away."></canvas>
+  <div class="bar top" aria-hidden="true"></div><div class="bar bottom" aria-hidden="true"></div>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="pops" aria-hidden="true"></div>
+  <div id="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19 4.500 8.500h15Z"/></svg><i class="gauge"><b></b></i><span></span></div>
+
+  <section id="title" aria-label="Welcome">
+    <p class="live" id="live"><i></i><span>Finding the fire…</span></p>
+    <h1 id="logo">Ember</h1>
+    <p class="lead">You are the flame. Keep one campfire alive together, for as long as you can.</p>
+    <p class="left" id="left" role="status"></p>
+    <form id="join" autocomplete="off">
+      <input id="nick" name="nick" type="text" maxlength="16" placeholder="Nickname (optional)" aria-label="Nickname, optional" enterkeyhint="go" spellcheck="false">
+      <button id="go" type="submit" disabled>Loading…</button>
+    </form>
+    <div class="links"><button id="practice" type="button">Practice in a scene</button><button id="invite" type="button">Invite friends</button></div>
+    <p class="note" id="note" role="alert"></p>
+  </section>
+  <footer id="history"><span id="prev">No previous fire yet</span><span id="best"></span></footer>
+
+  <header id="hud">
+    <div class="where"><strong id="sname">Pine Hollow</strong><span id="sfire">#01</span><span id="age" role="timer">00:00</span><svg id="sky" viewBox="0 0 40 22" role="img" aria-label="Night"><path d="M1 18.500h38"/><path class="a" d="M6 18.500a14 14 0 0 1 28 0"/><circle r="4.200"/></svg><em id="ptag" hidden>Practice</em></div>
+    <div class="stats"><span class="heat" title="Team heat"><i id="heat"></i><b id="ash"></b></span><span id="heatn">84%</span><span id="logs" aria-label="Intact logs">3/6 logs</span><span id="pts">0 pts</span></div>
+  </header>
+  <nav id="tools" aria-label="Game options">
+    <button id="crew" type="button" aria-label="Invite players">Solo</button>
+    <button id="eye" type="button" class="ic" aria-label="Hide controls" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="2.800"/></svg></button>
+    <button id="snd" type="button" class="ic" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button id="ask" type="button" class="ic" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M9 9.200a3 3 0 1 1 4.400 2.650c-.9.500-1.400 1.150-1.400 2.150"/><path d="M12 17.300v.100"/></svg></button>
+    <button id="leave" type="button">Leave</button>
+  </nav>
+  <p id="prompt" role="status"></p>
+  <div id="card" aria-live="polite"><strong></strong><span></span></div>
+  <div id="forecast" role="status"></div>
+  <div id="rekindle"><p>Your flame went out. The fire is still alive.</p><button type="button" id="again" disabled>Rekindle</button></div>
+
+  <div id="controls">
+    <div id="stick" aria-hidden="true"><i></i></div>
+    <div id="fanzone"><button id="fan" type="button" aria-label="Fan. Hold to stoke, release on white-gold to push."><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="55"/><circle class="a" cx="60" cy="60" r="55" pathLength="1680"/><circle class="d" cx="60" cy="5" r="4.500"/></svg><span>Fan</span></button></div>
+  </div>
+
+  <dialog id="scenes" aria-labelledby="sch"><button class="x" type="button" aria-label="Close">×</button><h2 id="sch">Practice</h2><p>Play solo in any scene. Nothing here touches the shared fire.</p><div id="hours" role="radiogroup" aria-label="Time of day"><button type="button" role="radio">Night</button><button type="button" role="radio">Dawn</button><button type="button" role="radio">Morning</button></div><div id="picks" role="radiogroup" aria-label="Scene"></div><button id="playscene" class="go" type="button">Play Pine Hollow</button></dialog>
+  <dialog id="help" aria-labelledby="hh"><button class="x" type="button" aria-label="Close">×</button><h2 id="hh">Keep the fire alive</h2><div id="helpbody"></div></dialog>
+  <dialog id="results" aria-labelledby="rh"><div id="rbody"></div></dialog>
+  <div id="boot"><p>Laying the coals</p><span><i id="load"></i></span></div>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

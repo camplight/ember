@@ -1,0 +1,4 @@
+# Caddy fetches and renews the HTTPS certificate by itself.
+ember.camplight.net {
+  reverse_proxy 127.0.0.1:8080
+}

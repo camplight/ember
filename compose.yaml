@@ -1,0 +1,11 @@
+# docker compose up -d --build
+services:
+  ember:
+    build: .
+    image: ember
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]   # this machine only: the web server in front adds the name and HTTPS
+    environment: { EMBER_TRUST_PROXY: "${EMBER_TRUST_PROXY:-}" }   # 1 when nginx or Caddy stands in front
+    volumes: ["fire:/data"]          # the shared fire and its history; survives updates
+volumes:
+  fire:

@@ -1,0 +1,14 @@
+# The slow checks: two thumbs, two browsers on one fire, all ten scenes, a merciless graphics driver. Start them by hand from the Actions tab.
+name: Browser checks
+on: { workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run test:browser

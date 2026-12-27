@@ -1,0 +1,9 @@
+.git
+.github
+data
+node_modules
+tests
+studio
+deploy
+docs
+*.md

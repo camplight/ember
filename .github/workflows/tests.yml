@@ -1,0 +1,21 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { node: [20, 22, 24] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm test
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build
+      - name: The fire answers
+        run: curl --fail --silent --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/healthz

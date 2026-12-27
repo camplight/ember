@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100%;height:100%;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import { Stage } from './js/gfx/stage.js'; import * as S from './js/sim/survival.js'; import { spawn } from './js/sim/events.js'; import * as L from './js/sim/land.js';
+const P=new URLSearchParams(location.search), scene=+(P.get('s')||0); const st=new Stage(document.getElementById('c')); st.lock=true; window.st=st; window.L=L;
+try{ await st.load(); await st.setScene(L.SCENES[scene].id,true,L.skyAt(+(P.get('hour')||0))); }catch(e){ document.title='ERR '+e.message; console.error(e.stack); }
+const w=S.emptyWorld(); S.join(w,{id:'me',offset:scene,seed:5},0); const f=w.fire; f.t=+(P.get('t')||0); f.lit=0; window.w=w; window.S=S; window.spawn=spawn;
+window.sim={flames:[{id:'me',me:true,x:0.35,z:-0.75,vx:0,vz:0,warmth:1,out:null,fan:false,held:0,flare:800,rush:0}],mode:'play',hour:+(P.get('hour')||0)}; f.scene=scene;
+window.tick=(dt,n=1)=>{ for(let i=0;i<n;i++){ f.t+=dt; const things=[...f.cones.filter(c=>c.back==null).map(c=>({key:'c'+c.i,id:c.i,kind:'cone',x:c.x,z:c.z})),...f.tasks.map(k=>({key:'t'+k.id,id:k.id,kind:k.kind,x:k.x,z:k.z,task:k}))]; const real=i===n-1; const run=st.post.run; if(!real) st.post.run=()=>{}; st.frame(dt,{fire:f,t:f.t,me:sim.mode==='play'?sim.flames.find(x=>x.me):null,flames:sim.flames,things,hint:sim.hint||{log:f.logs[0]},mode:sim.mode,crowd:1,sky:L.skyAt(sim.hour),soon:L.skyAt(sim.hour+25)}); st.post.run=run; } };
+tick(1/30,1); document.title='READY';
+</script>

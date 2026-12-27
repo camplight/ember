@@ -1,0 +1,5 @@
+# {$SITE} is the name people type. Caddy fetches and renews its certificate by itself.
+{$SITE} {
+	redir / {$EMBER_BASE}/ 302
+	reverse_proxy game:8080
+}

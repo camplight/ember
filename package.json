@@ -1,0 +1,17 @@
+{
+  "name": "ember-camplight",
+  "version": "11.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ember: a cooperative campfire survival game. One shared fire, kept alive together.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --no-warnings server/server.mjs",
+    "test": "node --no-warnings --test tests/*.test.mjs",
+    "test:browser": "node --no-warnings tests/browser/input.mjs && node --no-warnings tests/browser/two-players.mjs && node --no-warnings tests/browser/scenes.mjs && node --no-warnings tests/browser/gpu.mjs mid 6",
+    "load": "node --no-warnings tests/load.mjs",
+    "format": "npx -y prettier@3 --write public/js server tests public/css && node studio/format-shaders.mjs public/js/gfx/*.js"
+  }
+}
