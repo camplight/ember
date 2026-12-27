@@ -1,5 +1,5 @@
 // Two thumbs, cancelled touches, near misses, interruptions and the keyboard, in a phone-sized page.
-import { launch, serve, ok, done, watch, title } from './lib.mjs';
+import { launch, serve, ok, done, watch, title, settled } from './lib.mjs';
 const srv = await serve(),
   b = await launch(),
   ctx = await b.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true }),
@@ -11,6 +11,8 @@ await p.tap('#practice');
 await p.waitForTimeout(200);
 await p.tap('#playscene');
 await p.waitForTimeout(2300);
+await settled(p, '#stick');
+await settled(p, '#fan');
 // Pointer events with their own ids, sent where a browser sends them: to the element under the finger, then to whichever element captured that pointer.
 await p.evaluate(() => {
   const cap = new Map();

@@ -66,13 +66,19 @@ ok('duplicate names are told apart on both screens', a.tags.join() === 'Mira,Mir
   c.tags,
 ]);
 await A.keyboard.press('h');
-await A.waitForTimeout(1600);
 ok(
   'names stay readable in quiet mode',
-  await A.evaluate(() => {
-    const e = document.querySelector('#tags span');
-    return !!e && getComputedStyle(e).opacity > 0.4 && getComputedStyle(document.getElementById('hud')).opacity < 0.7;
-  }),
+  await A.waitForFunction(
+    () => {
+      const e = document.querySelector('#tags span');
+      return !!e && getComputedStyle(e).opacity > 0.4 && getComputedStyle(document.getElementById('hud')).opacity < 0.7;
+    },
+    null,
+    { timeout: 10000 },
+  ).then(
+    () => true,
+    () => false,
+  ),
 );
 await A.keyboard.press('h');
 await A.keyboard.down('KeyW');

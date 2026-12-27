@@ -36,4 +36,15 @@ export const watch = (page, name = '') => {
   });
   return page;
 };
+/** Slow machines slide the controls in late: wait until an element has stopped moving before aiming at it. */
+export const settled = async (page, selector) => {
+  await page.waitForFunction(() => document.body.dataset.phase === 'play', null, { timeout: 30000 });
+  const at = async () => JSON.stringify(await page.locator(selector).boundingBox());
+  for (let was = await at(), same = 0, i = 0; same < 4 && i < 60; i++) {
+    await page.waitForTimeout(150);
+    const is = await at();
+    same = is === was ? same + 1 : 0;
+    was = is;
+  }
+};
 export const title = (page) => page.waitForFunction(() => window.ember?.phase === 'title', null, { timeout: 120000 });
