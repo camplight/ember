@@ -85,7 +85,9 @@ await A.waitForTimeout(500);
 [a, c] = await agree();
 ok('a split counts once for everyone', a.score > 0 && a.score === c.score, [a, c]);
 await A.click('#leave');
-await B.waitForFunction(() => /\d+h/.test(document.getElementById('leave').textContent), null, { timeout: 10000 }).catch(() => {}); // slow machines draw late
+await B.waitForFunction(() => /\d+h/.test(document.getElementById('leave').textContent), null, { timeout: 10000 }).catch(
+  () => {},
+); // slow machines draw late
 ok('the last player sees what they would leave', /Leave\d+h \d+m/.test(await txt(B, 'leave')), await txt(B, 'leave'));
 await B.click('#leave');
 await B.waitForTimeout(3200);
