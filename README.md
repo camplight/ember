@@ -80,4 +80,4 @@ Opened once in Chrome on a Mac with a real graphics chip: the title, the scene p
 
 Not checked: a real server with a certificate, real phones and tablets (only their screen sizes and touch events were emulated), measured frame rates on real graphics hardware, Safari and Firefox, sound by ear, and 30 real people on 30 real connections. The load test uses synthetic clients on one machine.
 
-Conventions for changing the code are in `CLAUDE.md`. Credits and licences are in `CREDITS.md`. The project itself has no licence yet.
+Conventions for changing the code are in `CLAUDE.md`. Credits and licences are in `CREDITS.md`. The project itself is under the MIT licence, see `LICENSE`.

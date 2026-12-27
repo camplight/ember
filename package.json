@@ -2,6 +2,7 @@
   "name": "ember-camplight",
   "version": "11.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Ember: a cooperative campfire survival game. One shared fire, kept alive together.",
   "engines": {
