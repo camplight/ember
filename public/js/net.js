@@ -108,7 +108,7 @@ function present(w, id, name, now) {
 
 /* ---------- the fire lives in this page: practice, or a fire kept on this device ---------- */
 export class LocalSession {
-  constructor({ practice = false, offset = 0, key = null, hour = 0 } = {}) {
+  constructor({ practice = false, offset = null, key = null, hour = 0 } = {}) {
     this.kind = practice ? 'practice' : 'device';
     this.practice = practice;
     this.offset = offset;

@@ -44,7 +44,7 @@ test('a relight counts up once, keeps Previous and the longest Best', () => {
   assert.equal(w.fire.score, 0);
   assert.equal(w.fire.stats.joined, 2);
   assert.ok(near(w.fire.heat, 0.84, 1e-3));
-  assert.equal(L.SCENES[w.fire.scene].id, 'pine');
+  assert.notEqual(L.SCENES[w.fire.scene].id, 'pine', 'it moves on from where the last one was');
 });
 
 test('later visits count as new participations', () => {

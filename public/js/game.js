@@ -860,7 +860,7 @@ function welcome() {
     );
     text(go, askJoin ? 'Joining…' : 'Join the fire');
   } else if (i.status === 'ended') {
-    text(t, `Next fire ${pad2(i.next)} · Pine Hollow`);
+    text(t, `Next fire ${pad2(i.next)} · Somewhere new`);
     text(left, `Fire ${pad2(i.seq)} lasted ${L.clock(i.duration)}`);
     text(go, askJoin ? 'Lighting…' : 'Start a new fire');
   } else if (i.status === 'unknown') {

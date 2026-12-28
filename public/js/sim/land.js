@@ -103,8 +103,23 @@ export const SCENES = [
   },
 ];
 
+/**
+ * A fire's `offset` is its route through the places. The last digit is where it starts. The tens choose how far it skips each
+ * time: by 1, 3, 7 or 9, which share no factor with ten, so every route visits all ten places before one comes back.
+ */
+const SKIPS = [1, 3, 7, 9];
+export const ROUTES = SKIPS.length * SCENES.length;
 export const sceneIndex = (t, offset = 0) =>
-  (((Math.floor(t / SCENE_SECONDS) + offset) % SCENES.length) + SCENES.length) % SCENES.length;
+  ((offset % SCENES.length) + Math.floor(t / SCENE_SECONDS) * SKIPS[Math.floor(offset / SCENES.length) % SKIPS.length]) %
+  SCENES.length;
+/** A route picked by `seed` that starts at none of the places in `avoid`. */
+export function pickRoute(seed, avoid = []) {
+  let h = Math.imul(seed ^ (seed >>> 16), 0x45d9f3b);
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b);
+  h = (h ^ (h >>> 16)) >>> 0;
+  const open = Array.from({ length: ROUTES }, (_, o) => o).filter((o) => !avoid.includes(sceneIndex(0, o)));
+  return open[h % open.length];
+}
 export const sceneAt = (t, offset = 0) => SCENES[sceneIndex(t, offset)];
 export const sceneLeft = (t) => SCENE_SECONDS - (t % SCENE_SECONDS);
 

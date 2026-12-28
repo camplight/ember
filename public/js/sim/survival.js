@@ -555,8 +555,8 @@ export function labels(guests) {
   return out;
 }
 
-/** Join, resume or relight. Two people starting together share one new run. */
-export function join(w, { id, name, offset = 0, practice = false, seed }, now) {
+/** Join, resume or relight. Two people starting together share one new run. Without an `offset` a new fire takes a route by chance. */
+export function join(w, { id, name, offset = null, practice = false, seed }, now) {
   settle(w, now);
   let relit = false;
   if (!w.fire || w.fire.status !== 'burning') {
@@ -566,7 +566,7 @@ export function join(w, { id, name, offset = 0, practice = false, seed }, now) {
     w.fire = newFire({
       seq: p ? p.seq + 1 : 1,
       now,
-      offset,
+      offset: offset ?? L.pickRoute(seed ?? now, p ? [L.sceneIndex(0, p.offset), p.outcome?.scene] : []),
       practice,
       seed,
       previous: p?.outcome ? p.outcome.duration : (p?.previous ?? null),

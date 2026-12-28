@@ -40,7 +40,7 @@ The game shows this before your first fire, and again under **How to play**.
 
 ### Ten places, one fire
 
-The fire moves on every three minutes, and each place has a rule of its own. **Practice in a scene** lets you try any of them alone.
+Every new fire starts somewhere else. It moves on every three minutes, in an order picked by chance, and each place has a rule of its own. **Practice in a scene** lets you try any of them alone.
 
 | | |
 |:--|:--|
@@ -115,7 +115,7 @@ Every fire is lit at night. After four minutes of burning the sky begins to turn
 ## Test it
 
 ```bash
-npm test                # rules, timing, history, store, API and each scene against the specification: 94 tests, a few seconds
+npm test                # rules, timing, history, store, API and each scene against the specification: 99 tests, a few seconds
 npm run load            # 30 synthetic clients for 20 seconds against a real server
 
 npm install --no-save playwright && npx playwright install chromium

@@ -201,7 +201,7 @@ The first scheduled incident arrives around 6.7 seconds after ignition. A split 
 
 ## 6. Ten changing scenes
 
-Change scene every **three minutes** of fire age. Repeat the 30-minute cycle indefinitely. Preserve the fire, players, warmth, pile and score. Clear previous scene tasks without penalty. Reset local snowmelt and temporary stone effects. Weather windows repeat each minute, with four seconds of warning. Times between windows are calm.
+Change scene every **three minutes** of fire age. Each fire takes the ten places in an order picked by chance when it is lit, the same for everyone around it. Repeat that 30-minute cycle indefinitely. Preserve the fire, players, warmth, pile and score. Clear previous scene tasks without penalty. Reset local snowmelt and temporary stone effects. Weather windows repeat each minute, with four seconds of warning. Times between windows are calm.
 
 | Scene | Main decision | 13–21 s | 29–38 s | 46–56 s |
 |---|---|---|---|---|
@@ -255,7 +255,7 @@ Draw moving objects every frame. Simulate contact locally between network sample
 
 The reference client normally sends a sample every 260 ms. While charging or moving near loose objects it targets 110 ms. During a hold, send the time held and the chosen flare start so other players see the same animation. A release asks for a fresh sample as soon as possible. Use the release location and a sequence number. Apply the pulse on the final substep of the movement sweep, then clear the impulse once all nearby objects and players have been processed. Do not replay old taps after returning to a tab. On the server, a guest remains present for up to 2.4 seconds after their last sample unless they explicitly leave. Use a short grace period for intermittent connections. When the gap exceeds three seconds, account for the empty interval before applying the next live input. Keep the 13-second activity window for difficulty separate from presence.
 
-Derive the empty-fire deadline from the last saved heat and time. Calculate the same result whether a visitor checks every minute or returns days later. A read-only welcome request must never write new activity. The first valid join after expiry creates the next numbered fire in Pine Hollow. Compare revisions when committing that change. Carry over Previous and Best while resetting heat, jobs and team counters. Never accept a client-supplied duration, score or outcome.
+Derive the empty-fire deadline from the last saved heat and time. Calculate the same result whether a visitor checks every minute or returns days later. A read-only welcome request must never write new activity. The first valid join after expiry creates the next numbered fire in a place picked by chance, never the one where the last fire started or went out. Compare revisions when committing that change. Carry over Previous and Best while resetting heat, jobs and team counters. Never accept a client-supplied duration, score or outcome.
 
 ### Implementation handoff
 
