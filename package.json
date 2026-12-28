@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node --no-warnings server/server.mjs",
     "test": "node --no-warnings --test tests/*.test.mjs",
-    "test:browser": "node --no-warnings tests/browser/input.mjs && node --no-warnings tests/browser/two-players.mjs && node --no-warnings tests/browser/scenes.mjs && node --no-warnings tests/browser/gpu.mjs mid 6",
+    "test:browser": "node --no-warnings tests/browser/intro.mjs && node --no-warnings tests/browser/input.mjs && node --no-warnings tests/browser/two-players.mjs && node --no-warnings tests/browser/scenes.mjs && node --no-warnings tests/browser/gpu.mjs mid 6",
     "load": "node --no-warnings tests/load.mjs",
     "format": "npx -y prettier@3 --write public/js server tests public/css && node studio/format-shaders.mjs public/js/gfx/*.js"
   }

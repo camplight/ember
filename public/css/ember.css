@@ -984,6 +984,112 @@ dialog .x:hover {
     font-size: 19px;
   }
 }
+#intro .sum {
+  margin-top: 8px;
+  font-size: 19px;
+  color: #eadcc7;
+}
+#intro ol {
+  list-style: none;
+  margin: 18px 0 14px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+#intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #15100c;
+  box-shadow: 0 0 0 1px var(--line);
+}
+#intro h3 {
+  font:
+    800 19px/1.25 'Alegreya Sans',
+    system-ui,
+    sans-serif;
+  margin: 0 0 2px;
+  color: var(--gold);
+}
+#intro :is(li p, .stay) {
+  color: #eadcc7;
+  line-height: 1.35;
+}
+#intro kbd {
+  display: inline-block;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.88em;
+  line-height: 1.35;
+  padding: 0 7px;
+  border-radius: 6px;
+  color: var(--ash);
+  background: rgba(244, 233, 216, 0.12);
+  box-shadow: 0 0 0 1px var(--line);
+}
+#intro .touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  #intro .touch {
+    display: inline;
+  }
+  #intro .keys {
+    display: none;
+  }
+}
+#introgo {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 16px auto 0;
+}
+#intro {
+  width: min(980px, calc(100vw - 24px));
+}
+@media (max-width: 860px) {
+  #intro ol {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 12px 22px;
+  }
+  #intro li {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  #intro img {
+    margin: 0;
+    height: 84px;
+  }
+  /* the button stays in view while the text scrolls away under a solid edge */
+  #introgo {
+    max-width: none;
+    position: sticky;
+    bottom: 0;
+    box-shadow:
+      0 0 0 12px #110d0a,
+      0 40px 0 12px #110d0a;
+  }
+}
+@media (max-width: 360px) {
+  #intro li {
+    grid-template-columns: 78px 1fr;
+    gap: 12px;
+  }
+  .links {
+    font-size: 15px;
+    gap: 8px;
+  }
+  .links button {
+    font-size: inherit;
+  }
+}
 #helpbody {
   display: grid;
   gap: 18px;
@@ -1304,6 +1410,33 @@ body:not([data-phase='boot']) #boot {
   dialog .x {
     right: 8px;
     top: 6px;
+  }
+  #intro .sum {
+    font-size: 17px;
+    margin-top: 0;
+  }
+  #intro ol {
+    margin: 10px 0 8px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+  }
+  #intro li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+  }
+  #intro img {
+    margin: 0;
+    height: 76px;
+  }
+  #intro :is(li p, .stay) {
+    font-size: 16px;
+    line-height: 1.22;
+  }
+  #introgo {
+    height: 44px;
+    font-size: 17px;
+    margin-top: 10px;
   }
   #scenes[open] {
     display: grid;

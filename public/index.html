@@ -28,7 +28,7 @@
       <input id="nick" name="nick" type="text" maxlength="16" placeholder="Nickname (optional)" aria-label="Nickname, optional" enterkeyhint="go" spellcheck="false">
       <button id="go" type="submit" disabled>Loading…</button>
     </form>
-    <div class="links"><button id="practice" type="button">Practice in a scene</button><button id="invite" type="button">Invite friends</button></div>
+    <div class="links"><button id="how" type="button">How to play</button><button id="practice" type="button">Practice in a scene</button><button id="invite" type="button">Invite friends</button></div>
     <p class="note" id="note" role="alert"></p>
   </section>
   <footer id="history"><span id="prev">No previous fire yet</span><span id="best"></span></footer>
@@ -55,6 +55,16 @@
   </div>
 
   <dialog id="scenes" aria-labelledby="sch"><button class="x" type="button" aria-label="Close">×</button><h2 id="sch">Practice</h2><p>Play solo in any scene. Nothing here touches the shared fire.</p><div id="hours" role="radiogroup" aria-label="Time of day"><button type="button" role="radio">Night</button><button type="button" role="radio">Dawn</button><button type="button" role="radio">Morning</button></div><div id="picks" role="radiogroup" aria-label="Scene"></div><button id="playscene" class="go" type="button">Play Pine Hollow</button></dialog>
+  <dialog id="intro" aria-labelledby="ih"><button class="x" type="button" aria-label="Close">×</button><h2 id="ih">How to play</h2>
+    <p class="sum">You are one flame in a campfire everyone shares. Keep it burning for as long as you can.</p>
+    <ol>
+      <li><img src="assets/how_move.webp" width="480" height="320" alt="" fetchpriority="low"><div><h3>Move</h3><p><span class="touch">Use the stick under your left thumb.</span><span class="keys"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys.</span></p></div></li>
+      <li><img src="assets/how_burn.webp" width="480" height="320" alt="" fetchpriority="low"><div><h3>Burn the logs</h3><p>Stand on a glowing crack and hold <span class="touch">Fan</span><span class="keys"><kbd>Space</kbd></span> until the log splits.</p></div></li>
+      <li><img src="assets/how_push.webp" width="480" height="320" alt="" fetchpriority="low"><div><h3>Push things back in</h3><p>Get behind a stray coal or pinecone. Hold <span class="touch">Fan</span><span class="keys"><kbd>Space</kbd></span>, then let go when your flame turns white-gold.</p></div></li>
+      <li><img src="assets/how_smother.webp" width="480" height="320" alt="" fetchpriority="low"><div><h3>Watch out</h3><p>Six logs at once smother the fire. Rain and open ground cool you. The coals warm you up again.</p></div></li>
+    </ol>
+    <p class="stay">When you leave, the fire keeps burning on the heat you left. Someone else can pick it up.</p>
+    <button id="introgo" class="go" type="button" autofocus>Got it</button></dialog>
   <dialog id="help" aria-labelledby="hh"><button class="x" type="button" aria-label="Close">×</button><h2 id="hh">Keep the fire alive</h2><div id="helpbody"></div></dialog>
   <dialog id="results" aria-labelledby="rh"><div id="rbody"></div></dialog>
   <div id="boot"><p>Laying the coals</p><span><i id="load"></i></span></div>

@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { check: [input, two-players, scenes, gpu mid 6] }
+      matrix: { check: [intro, input, two-players, scenes, gpu mid 6] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

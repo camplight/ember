@@ -17,7 +17,8 @@ A cooperative campfire survival game in the browser. Everyone is a flame in one 
 - `public/js/gfx/` is the WebGL 2 renderer. `stage.js` puts it together, `world.js` holds the ten places, `day.js` their light by night and morning, `post.js` the lens and film.
 - `public/js/soft.js` draws the same game without WebGL. When you change how a place looks, check it with `?q=cpu` too.
 - `server/` serves the files and `/api/hearth`. It is the only authority over the shared fire.
-- `studio/` holds the scripts that made the pictures. The game does not need it, and the paths inside point at the machine they ran on.
+- The explanation before a first game is `#intro` in `public/index.html`. Its pictures (`public/assets/how_*.webp`) and those in `docs/pictures/` come from `node studio/pictures.mjs`.
+- `studio/` otherwise holds the scripts that made the assets. The game does not need it, and the paths inside point at the machine they ran on.
 
 ## Rules that keep it working
 

@@ -1,8 +1,54 @@
 # Ember
 
-A cooperative campfire survival game for the browser. Everyone is a flame in one shared fire, and what you leave behind is the fire the next person inherits.
+**You are a flame. Keep one campfire alive together, for as long as you can.**
 
-This folder is the complete game: the browser client, the server that keeps the public fire, and the tests. It has no dependencies to install.
+[**Play it now**](https://xmas2026.camplight.net/ember/) · in the browser, on a phone or a computer, no account
+
+![Four flames, Mira, Ana, Tom and You, around burning logs in a pine forest at night](docs/pictures/together.jpg)
+
+Everyone who opens the link is a flame in the same fire. It has no levels and no finish. It burns while someone feeds it, lives on the heat you leave behind when you go, and goes out for good if nobody comes back in time.
+
+## How to play
+
+| Move | Burn the logs |
+|:--|:--|
+| ![A flame leaning as it moves across the coals](docs/pictures/move.jpg) | ![A flame standing on the glowing crack of a log](docs/pictures/burn.jpg) |
+| Left thumb on a phone. `W` `A` `S` `D` or the arrow keys on a computer. | Stand on a glowing crack and hold **Fan** (or `Space`) until the log splits. That feeds the fire. |
+| **Push things back in** | **Watch out** |
+| ![A white-gold flame on the moss, behind a burning coal that fell out of the fire](docs/pictures/push.jpg) | ![Six logs piled on the coals, smoke rising](docs/pictures/smother.jpg) |
+| Get behind a stray coal or pinecone. Hold **Fan**, then let go when your flame turns white-gold. A pinecone brought home gives the fire 24% heat. | Six logs at once smother the fire in ten seconds. Rain, wind and open ground cool you. The coals warm you up again. |
+
+The game shows this before your first fire, and again under **How to play**.
+
+### What is on the screen
+
+![The play view with seven numbered parts](docs/pictures/labelled.jpg)
+
+1. **Team heat.** The life of the fire. At zero it is out, for everyone.
+2. **Logs.** How many are lying on the coals. Never let it reach six.
+3. **The sky.** How far it is to sunrise.
+4. **The hint.** The most useful thing you could do right now.
+5. **Move.** The stick, for thumbs.
+6. **Fan.** Hold it to burn, let go on white-gold to push.
+7. **Leave.** When you are the last one, it also shows how long the fire would last without you. A full fire lasts six hours.
+
+### Keep it burning and the sun comes up
+
+| Night | After about 8 minutes | Morning |
+|:-:|:-:|:-:|
+| ![Storm Coast at night, with a lighthouse beam](docs/pictures/coast-night.jpg) | ![The same coast as the sun rises from the sea](docs/pictures/coast-dawn.jpg) | ![The same coast in the morning, with birds](docs/pictures/coast-morning.jpg) |
+
+### Ten places, one fire
+
+The fire moves on every three minutes, and each place has a rule of its own. **Practice in a scene** lets you try any of them alone.
+
+| | |
+|:--|:--|
+| ![Pine Hollow](docs/pictures/pine-night.jpg)<br>**Pine Hollow.** Cool on the moss, then send stray coals home. Hot flames scorch dry grass. | ![Snowdrift](docs/pictures/snow-night.jpg)<br>**Snowdrift.** Thaw frozen bark before it burns. Too much Fan melts the banks and floods the bed. |
+| ![Blackstone](docs/pictures/stone-night.jpg)<br>**Blackstone.** Get behind the coal and roll it down the groove to charge a gold slab. | ![Red Dunes](docs/pictures/dunes-night.jpg)<br>**Red Dunes.** Fan sand off the coals. Shelter against wood when the wind rises. |
+| ![Storm Coast](docs/pictures/coast-night.jpg)<br>**Storm Coast.** The tide drags coals out to sea. Get seaward of them and push inland. | ![Crystal Cave](docs/pictures/cave-night.jpg)<br>**Crystal Cave.** Air is scarce. Fan the blocked vents open to bring the draft back. |
+| ![Autumn Forest](docs/pictures/autumn-night.jpg)<br>**Autumn Forest.** Push dry leaves in and wet leaves out. Snuff sparks on dry ground. | ![Rainforest](docs/pictures/jungle-night.jpg)<br>**Rainforest.** Watch the canopy. Step out of the shadow before a heavy drop lands. |
+| ![High Altitude](docs/pictures/peak-night.jpg)<br>**High Altitude.** Huddle to warm up fast, and keep the vent fanned in the thin air. | ![Festival Camp](docs/pictures/camp-night.jpg)<br>**Festival Camp.** Clear litter, dodge the poker, and hold supper at a gentle heat. |
 
 ## Run it
 
@@ -13,6 +59,42 @@ npm start
 ```
 
 Open http://localhost:8080. Open it again in a second window or on your phone (same network, use your computer's address) and both flames share one fire. No account is needed.
+
+## Change it
+
+Everyone is welcome to. There is nothing to build: edit a file in `public/`, reload the page, and you see it.
+
+1. Fork the repository, or make a branch if you are in the Camplight organisation.
+2. Run `npm start`, change something, and try it in **Practice**.
+3. Run `npm test`, then open a pull request.
+
+Whatever lands on `main` is live for everyone about two minutes later.
+
+| To change | Open |
+|---|---|
+| A place: its name, rule, weather and hazards | `public/js/sim/land.js` |
+| How fast wood burns and heat fades | `public/js/sim/survival.js` |
+| What a push does, and what falls out of the fire | `public/js/sim/events.js` |
+| Words, buttons and menus | `public/index.html`, `public/js/game.js`, `public/css/ember.css` |
+| How it looks | `public/js/gfx/` |
+| How it sounds | `public/js/sound.js` |
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Your browser] -- "where I am, am I fanning" --> S[Server<br>keeps the one fire]
+  B[A friend's browser] -- "where I am, am I fanning" --> S
+  S -- "the fire, and everyone in it" --> A
+  S -- "the fire, and everyone in it" --> B
+  S --- D[(Saved fire)]
+  R[["public/js/sim<br>the rules"]] -. same code .-> A
+  R -. same code .-> S
+```
+
+Browsers only say what a player does. The server alone decides time, heat and score, with the same rules your browser uses to draw ahead smoothly.
+
+![The game on a phone held sideways, with the stick on the left and Fan on the right](docs/pictures/phone.jpg)
 
 ## Put it online
 
@@ -37,7 +119,7 @@ npm test                # rules, timing, history, store, API and each scene agai
 npm run load            # 30 synthetic clients for 20 seconds against a real server
 
 npm install --no-save playwright && npx playwright install chromium
-npm run test:browser    # two thumbs, two browsers on one server, all ten scenes, a merciless graphics driver
+npm run test:browser    # the explanation, two thumbs, two browsers on one server, all ten scenes, a merciless graphics driver
 ```
 
 `CHROME=/path/to/chrome` uses a browser you already have.
@@ -59,7 +141,7 @@ Add `?q=high`, `?q=mid`, `?q=low` or `?q=cpu` to the address to force a picture 
 | `public/js/sound.js` | Every sound, synthesised live |
 | `server/` | Static files and `/api/hearth`, the authority over the shared fire, and its store |
 | `deploy/` | Ready setups for several kinds of server, and a guide |
-| `studio/` | The scripts that made the assets: fluid simulation, path-traced coals, graded skies, baked pictures. For reference, not needed to run the game. Paths inside point at the machine they ran on. |
+| `studio/` | `pictures.mjs` takes the pictures on this page from the real game. The rest are the scripts that made the assets: fluid simulation, path-traced coals, graded skies, baked pictures. For reference, not needed to run the game. Paths inside point at the machine they ran on. |
 
 ## The server's promises
 
@@ -78,6 +160,8 @@ Also run here once, over plain HTTP: the Docker image, the nginx setups and the 
 
 Opened once in Chrome on a Mac with a real graphics chip: the title, the scene picker and a sunrise in Storm Coast ran in real time at full quality.
 
-Not checked: a real server with a certificate, real phones and tablets (only their screen sizes and touch events were emulated), measured frame rates on real graphics hardware, Safari and Firefox, sound by ear, and 30 real people on 30 real connections. The load test uses synthetic clients on one machine.
+Live on a real server with a certificate since December 2026, checked there with two synthetic players in one fire.
+
+Not checked: real phones and tablets (only their screen sizes and touch events were emulated), measured frame rates on real graphics hardware, Safari and Firefox, sound by ear, and 30 real people on 30 real connections. The load test uses synthetic clients on one machine.
 
 Conventions for changing the code are in `CLAUDE.md`. Credits and licences are in `CREDITS.md`. The project itself is under the MIT licence, see `LICENSE`.

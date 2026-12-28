@@ -29,7 +29,9 @@ export const done = () => {
   console.log(bad ? `${bad} failed` : 'all passed');
   process.exitCode = bad ? 1 : 0;
 };
-export const watch = (page, name = '') => {
+/** Reports page errors. The page belongs to someone who has played before, unless `fresh`. */
+export const watch = (page, name = '', fresh = false) => {
+  if (!fresh) page.addInitScript(() => localStorage.setItem('ember.intro', 'read')).catch(() => {});
   page.on('pageerror', (e) => ok(`${name} page error: ${e.message}`, false));
   page.on('console', (m) => {
     if (m.type() === 'error' && !/404/.test(m.text())) ok(`${name} console error: ${m.text().slice(0, 200)}`, false);

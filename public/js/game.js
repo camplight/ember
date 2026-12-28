@@ -961,8 +961,10 @@ $('join').addEventListener('submit', (e) => {
   $('nick').blur();
   const n = S.cleanName($('nick').value);
   store.set('nick', n);
-  sound.enable(store.get('sound') !== 'off');
-  begin(shared, n);
+  explain(() => {
+    sound.enable(store.get('sound') !== 'off');
+    begin(shared, n);
+  });
 });
 $('leave').addEventListener('click', () => {
   const f = ses?.fire,
@@ -994,6 +996,26 @@ for (const d of document.querySelectorAll('dialog')) {
   });
 }
 $('results').addEventListener('cancel', (e) => e.preventDefault());
+/** Before someone's first game, show how to play and start from its button. Closing it starts nothing. */
+let introRead = store.get('intro') === 'read',
+  afterIntro = null;
+function explain(start) {
+  if (introRead) return start();
+  intro(start);
+}
+function intro(start = null) {
+  afterIntro = start;
+  text($('introgo'), start ? "Got it, let's play" : 'Got it');
+  $('intro').showModal();
+}
+$('how').addEventListener('click', () => intro());
+$('introgo').addEventListener('click', () => {
+  const start = afterIntro;
+  introRead = true;
+  store.set('intro', 'read');
+  $('intro').close();
+  start?.();
+});
 function scenes() {
   const box = $('picks');
   if (!box.childElementCount)
@@ -1041,8 +1063,10 @@ function choose(i) {
 $('practice').addEventListener('click', scenes);
 $('playscene').addEventListener('click', () => {
   $('scenes').close();
-  sound.enable(store.get('sound') !== 'off');
-  drill(pick);
+  explain(() => {
+    sound.enable(store.get('sound') !== 'off');
+    drill(pick);
+  });
 });
 function drill(i) {
   practice = new LocalSession({ practice: true, offset: i, hour: HOURS[hour] });
