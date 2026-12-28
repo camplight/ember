@@ -115,7 +115,7 @@ Every fire is lit at night. After four minutes of burning the sky begins to turn
 ## Test it
 
 ```bash
-npm test                # rules, timing, history, store, API and each scene against the specification: 93 tests, a few seconds
+npm test                # rules, timing, history, store, API and each scene against the specification: 94 tests, a few seconds
 npm run load            # 30 synthetic clients for 20 seconds against a real server
 
 npm install --no-save playwright && npx playwright install chromium

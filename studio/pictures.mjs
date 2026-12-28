@@ -132,6 +132,25 @@ if (wants('how-to-play')) {
   await p.context().close();
 }
 await pose('together', { clean: true }, four);
+/** public/assets/share.jpg, what a shared link shows. */
+await pose(
+  'share',
+  {
+    w: 1200,
+    h: 630,
+    clean: true,
+    after: () => {
+      document.getElementById('tags').remove();
+      const e = document.createElement('div');
+      e.style.cssText =
+        "position:fixed;inset:0;z-index:99;text-align:center;padding-top:22px;color:#fff6e0;background:linear-gradient(rgba(5,3,2,.72),transparent 52%);font:700 32px 'Alegreya Sans',sans-serif;text-shadow:0 2px 14px #000";
+      e.innerHTML =
+        "<div style=\"font:400 136px/1 'Young Serif',serif;letter-spacing:-.03em;background:linear-gradient(#fff6e0 25%,#ffd596 50%,#ff9340 85%);-webkit-background-clip:text;color:transparent;text-shadow:none;padding-bottom:12px\">Ember</div>Keep one campfire alive together";
+      document.body.append(e);
+    },
+  },
+  four,
+);
 /** The play view with numbers, explained in README.md. */
 await pose('labelled', { after: () => {
   [['.heat', -20, 0], ['#logs', 0, 24], ['#sky', 34, 0], ['#marker span', 0, -26], ['#stick', 0, -78], ['#fan', 0, -84], ['#leave', 0, 40]].forEach(([q, dx, dy], i) => {

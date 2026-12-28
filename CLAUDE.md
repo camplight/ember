@@ -27,7 +27,7 @@ A cooperative campfire survival game in the browser. Everyone is a flame in one 
 - Create every shader through `Shader` in `gfx/util.js`. It makes `pow`, `normalize`, `smoothstep` and others safe on phone chips that return NaN for some inputs. Add new shader types to `samples()` in `world.js`, so a new scene never stops to compile.
 - A uniform used by both the vertex and the fragment shader needs the same precision in both.
 - One address gets a limited number of seats and requests (`server/limits.mjs`). Set `EMBER_TRUST_PROXY=1` only behind a proxy, or anyone can invent an address.
-- Use relative addresses only (`./api/hearth`, `assets/…`). The game has to run in a folder such as `/ember/`.
+- Use relative addresses only (`./api/hearth`, `assets/…`). The game has to run in a folder such as `/ember/`. The one exception is the sharing tags at the top of `index.html`, which need the full public address.
 - The numbers in `docs/SPECIFICATION.md` are covered by tests. If a test fails after a balance change, ask before changing the test.
 - `?q=high`, `mid`, `low` or `cpu` forces a picture quality.
 - The owner also has a copy of `public/` on claude.ai, with a shared fire of its own. Changes made here do not reach that copy.
